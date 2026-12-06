@@ -62,6 +62,9 @@ test.describe('Страница конструктора бургера', () => 
       page,
     }) => {
       const bunCard = page.locator('li').filter({ hasText: 'Краторная булка N-200i' });
+      const mainCard = page
+        .locator('li')
+        .filter({ hasText: 'Говяжий метеорит (отбивная)' });
       const modal = page.locator('#modals');
       const modalHeading = modal.getByRole('heading', { name: 'Детали ингредиента' });
 
@@ -70,14 +73,17 @@ test.describe('Страница конструктора бургера', () => 
       await bunCard.locator('a[href^="/ingredients/"]').click();
       await expect(modalHeading).toBeVisible();
       await expect(modal.getByText('Краторная булка N-200i')).toBeVisible();
+      await expect(modal.getByText('Говяжий метеорит (отбивная)')).toBeHidden();
 
       await page.getByRole('button', { name: 'Закрыть' }).click();
       await expect(modalHeading).toBeHidden();
 
-      await bunCard.locator('a[href^="/ingredients/"]').click();
+      await mainCard.locator('a[href^="/ingredients/"]').click();
       await expect(modalHeading).toBeVisible();
+      await expect(modal.getByText('Говяжий метеорит (отбивная)')).toBeVisible();
+      await expect(modal.getByText('Краторная булка N-200i')).toBeHidden();
 
-      await page.getByTestId('modal-overlay').click({ position: { x: 10, y: 10 } });
+      await page.locator('.modal-overlay').click({ position: { x: 10, y: 10 } });
       await expect(modalHeading).toBeHidden();
     });
   });
@@ -90,7 +96,7 @@ test.describe('Страница конструктора бургера', () => 
         .locator('section')
         .filter({ hasText: 'Оформить заказ' });
       const orderModal = page.locator('#modals');
-      const orderHeading = orderModal.getByRole('heading', { name: '1186' });
+      const orderHeading = orderModal.getByRole('heading', { name: /^1186$/ });
 
       await page
         .locator('li')
