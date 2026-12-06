@@ -83,8 +83,8 @@ test.describe('Страница конструктора бургера', () => 
       await expect(modal.getByText('Говяжий метеорит (отбивная)')).toBeVisible();
       await expect(modal.getByText('Краторная булка N-200i')).toBeHidden();
 
-      await page.locator('.modal-overlay').click({ position: { x: 10, y: 10 } });
-      await expect(modalHeading).toBeHidden();
+      await page.getByTestId('modal-overlay').click({ position: { x: 10, y: 10 } });
+      await expect(modalHeading).toBeHidden();;
     });
   });
 
